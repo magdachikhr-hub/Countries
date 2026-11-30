@@ -1,5 +1,11 @@
+import ProfileCard from "../components/profile/ProfileCard";
+
 function ProfilePage() {
-  return <div>ProfilePage</div>;
+  return (
+    <>
+      <ProfileCard></ProfileCard>
+    </>
+  );
 }
 
 export default ProfilePage;
