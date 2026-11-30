@@ -16,10 +16,14 @@ export async function registerService(userData: UserFormValues) {
   });
   //   if (!userData.name) return;
   //   const name = userData.name.split(" ").shift()?.toLowerCase();
-  const file_name = `${userData.name}/avatar.${FILE_TYPE}`;
 
   console.log(userData);
   console.log(data, error);
+
+  console.log(data.user);
+  console.log(data.user?.id);
+
+  const file_name = `${data.user?.id}/avatar.${FILE_TYPE}`;
 
   const url = await uploadAvatar(file_name, userData.avatar[0]);
 }
