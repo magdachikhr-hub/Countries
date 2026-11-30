@@ -4,9 +4,12 @@ import { useForm } from "react-hook-form";
 import { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { registerService } from "../../services/registerService";
+import { useNavigate } from "react-router-dom";
 
 function RegisterForm() {
   const [preview, setPreview] = useState<null | string>(null);
+
+  const navigate = useNavigate();
 
   const {
     register,
@@ -19,6 +22,9 @@ function RegisterForm() {
   async function onSubmit(values: UserFormValues) {
     console.log(values);
     registerService(values);
+
+    navigate("/");
+
     // console.log(values.flag[0]);
     // try {
     //   const url = await uploadFlag(values.alpha_2, values.flag[0]);
@@ -76,7 +82,11 @@ function RegisterForm() {
             </div>
           </div>
           <div>
-            <label htmlFor="password" className="text-sm text-[#666666]">
+            <label
+              htmlFor="password"
+              typeof="password"
+              className="text-sm text-[#666666]"
+            >
               password:
             </label>
             <input
@@ -131,15 +141,16 @@ function RegisterForm() {
                   {...oneFile}
                   onChange={(e) => {
                     oneFile.onChange(e);
-                    const file = e.target.files![0];
-                    const url = URL.createObjectURL(file);
+                    const file = e.target.files?.[0];
+                    const url = file ? URL.createObjectURL(file) : null;
                     if (preview) URL.revokeObjectURL(preview);
-                    setPreview(file ? url : null);
+                    setPreview(url);
                   }}
                 />
                 <button
                   onClick={() => setPreview(null)}
                   className="bg-gray-300 p-1 rounded cursor-pointer"
+                  type="reset"
                 >
                   clear
                 </button>

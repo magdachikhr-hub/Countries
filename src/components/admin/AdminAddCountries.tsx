@@ -212,17 +212,18 @@ function AdminAddCountries() {
                 {...oneFile}
                 onChange={(e) => {
                   oneFile.onChange(e);
-                  const file = e.target.files![0];
+                  const file = e.target.files?.[0];
                   console.log(file);
-                  const url = URL.createObjectURL(file);
+                  const url = file ? URL.createObjectURL(file) : null;
                   console.log(url);
-                  setPreview(file ? url : null);
                   if (preview) URL.revokeObjectURL(preview);
+                  setPreview(url);
                 }}
               />
               <button
                 onClick={() => setPreview(null)}
                 className="bg-yellow-300 mb-3 rounded px-5 py-2 cursor-pointer hover:bg-yellow-600 hover:text-white"
+                type="reset"
               >
                 Clear
               </button>

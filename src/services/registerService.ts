@@ -14,6 +14,9 @@ export async function registerService(userData: UserFormValues) {
       },
     },
   });
+
+  if (error) throw error;
+
   //   if (!userData.name) return;
   //   const name = userData.name.split(" ").shift()?.toLowerCase();
 
@@ -31,7 +34,7 @@ export async function registerService(userData: UserFormValues) {
 export async function uploadAvatar(file_name: string, image: File) {
   const { data, error } = await supabase.storage
     .from("avatars")
-    .upload(file_name, image);
+    .upload(file_name, image, { upsert: true });
 
   if (error) {
     console.log(error.message);
