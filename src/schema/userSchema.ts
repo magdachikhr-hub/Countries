@@ -19,3 +19,10 @@ export const userSchema = yup.object({
 });
 
 export type UserFormValues = yup.InferType<typeof userSchema>;
+
+export const loginSchema = yup.object({
+  email: yup.string().required().trim().defined(),
+  password: yup.string().required(),
+});
+
+export type LoginSchema = yup.InferType<typeof loginSchema>;

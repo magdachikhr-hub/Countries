@@ -1,9 +1,15 @@
+import { createContext } from "react";
+import { useState } from "react";
 
-
-function AuthContext() {
-  return (
-    <div>AuthContext</div>
-  )
+interface User {
+  id: string;
+  email: string;
+  password: string;
 }
 
-export default AuthContext
+export const authContext = createContext({ user: null, loading: true });
+
+async function AuthProvider() {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+}
