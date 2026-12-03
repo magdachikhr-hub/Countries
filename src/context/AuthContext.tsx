@@ -7,6 +7,7 @@ import {
 } from "react";
 import { supabase } from "../components/lib/supabaseClient";
 import type { User } from "@supabase/supabase-js";
+import { useNavigate } from "react-router-dom";
 
 interface AuthUser {
   id: string;
@@ -68,7 +69,7 @@ export async function buildUser(user: User): Promise<AuthUser> {
 export default function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
-
+  const navigate = useNavigate();
   useEffect(() => {
     let active = true;
 
@@ -92,9 +93,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
   //chashenebulia signoutis function
   const logout = useCallback(async () => {
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
     //aq mecera navigate to /
-  }, []);
+    console.log(error);
+    navigate("/", { replace: true });
+  }, [navigate]);
 
   //aq brundeba pasuxi datas saxit , logoutshi ara
   const refreshProfile = useCallback(async () => {

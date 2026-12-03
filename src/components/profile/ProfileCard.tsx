@@ -1,6 +1,5 @@
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
-import { useNavigate } from "react-router-dom";
 
 function ProfileCard() {
   const { user, loading, logout } = useContext(AuthContext);
@@ -8,12 +7,6 @@ function ProfileCard() {
 
   if (loading) return <p>loading...</p>;
 
-  const navigate = useNavigate();
-
-  async function logouttomain() {
-    await logout();
-    await navigate("/");
-  }
   return (
     <>
       <div>
@@ -23,7 +16,7 @@ function ProfileCard() {
       </div>
       <div>
         <button
-          onClick={() => logouttomain()}
+          onClick={() => logout()}
           className="font-bold bg-[red] text-white"
         >
           log out
