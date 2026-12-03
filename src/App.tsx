@@ -9,7 +9,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import ProfilePage from "./pages/ProfilePage";
 import Register from "./pages/Register";
 import { Route, Routes } from "react-router-dom";
-
+import AdminRoute from "./components/admin/AdminRoute";
 function App() {
   return (
     <>
@@ -23,19 +23,22 @@ function App() {
         ></Route>
         <Route path="/profile" element={<ProfilePage></ProfilePage>}></Route>
         <Route path="*" element={<NotFoundPage></NotFoundPage>}></Route>
-        <Route path="/admin-panel" element={<AdminMain></AdminMain>}></Route>
-        <Route
-          path="/admin-panel/countries"
-          element={<AdminCountries></AdminCountries>}
-        ></Route>
-        <Route
-          path="/admin-panel/users"
-          element={<AdminUsers></AdminUsers>}
-        ></Route>
-        <Route
-          path="/admin-panel/add-country"
-          element={<AdminAddCountries></AdminAddCountries>}
-        ></Route>
+
+        <Route element={<AdminRoute></AdminRoute>}>
+          <Route path="/admin-panel" element={<AdminMain></AdminMain>}></Route>
+          <Route
+            path="/admin-panel/countries"
+            element={<AdminCountries></AdminCountries>}
+          ></Route>
+          <Route
+            path="/admin-panel/users"
+            element={<AdminUsers></AdminUsers>}
+          ></Route>
+          <Route
+            path="/admin-panel/add-country"
+            element={<AdminAddCountries></AdminAddCountries>}
+          ></Route>
+        </Route>
       </Routes>
     </>
   );
