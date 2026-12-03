@@ -10,7 +10,11 @@ import ProfilePage from "./pages/ProfilePage";
 import Register from "./pages/Register";
 import { Route, Routes } from "react-router-dom";
 import AdminRoute from "./components/admin/AdminRoute";
+import useAuth from "./hooks/useAuth";
+
 function App() {
+  const { user } = useAuth();
+
   return (
     <>
       <Routes>
@@ -21,7 +25,10 @@ function App() {
           path={`/country-details/:id`}
           element={<CountryDetailPage></CountryDetailPage>}
         ></Route>
-        <Route path="/profile" element={<ProfilePage></ProfilePage>}></Route>
+
+        {user && (
+          <Route path="/profile" element={<ProfilePage></ProfilePage>}></Route>
+        )}
         <Route path="*" element={<NotFoundPage></NotFoundPage>}></Route>
 
         <Route element={<AdminRoute></AdminRoute>}>

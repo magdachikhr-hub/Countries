@@ -89,9 +89,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       subscription.unsubscribe();
     };
   }, []);
+
   //chashenebulia signoutis function
   const logout = useCallback(async () => {
     await supabase.auth.signOut();
+    //aq mecera navigate to /
   }, []);
 
   //aq brundeba pasuxi datas saxit , logoutshi ara
