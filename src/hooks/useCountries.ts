@@ -26,7 +26,7 @@ function UseCountries() {
     }
     getCountries();
   }, []);
-  console.log(countries);
+  // console.log(countries);
   return { countries, error, loading };
 }
 

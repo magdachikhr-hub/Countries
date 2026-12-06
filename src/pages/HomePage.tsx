@@ -6,9 +6,9 @@ import { Link } from "react-router-dom";
 function HomePage() {
   const { countries, error, loading } = UseCountries();
 
-  console.log(error);
-  console.log(countries);
-  console.log(loading);
+  // console.log(error);
+  // console.log(countries);
+  // console.log(loading);
   return (
     <>
       {loading && <CountriesLoading></CountriesLoading>}

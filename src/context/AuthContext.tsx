@@ -48,20 +48,21 @@ export const AuthContext = createContext<AuthContextValue>({
 
 export async function buildUser(user: User): Promise<AuthUser> {
   const { data, error } = await supabase
-    .from("Profiles")
+    .from("profiles")
     .select("name, gender, avatar_url, role")
     .eq("id", user.id)
     .maybeSingle();
-  console.log(data);
-  if (error) console.error(error.message);
+
+  console.log("Logged in user ID:", user.id);
+  console.log("Profile data:", data);
+  console.log("Supabase error:", error);
+  console.log("User role:", data?.role);
 
   return {
     id: user.id,
     email: user.email,
-    //name is returned from data
     name: data?.name ?? user.user_metadata?.name ?? "",
-    gender: data?.gender ?? null,
-    // avatar_url: data?.avatar_url ?? null,
+    gender: data?.gender ?? "",
     role: data?.role === "admin" ? "admin" : "user",
   };
 }
@@ -77,7 +78,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "TOKEN_REFRESHED") return;
-      console.log(session.user);
+      console.log(session?.user);
       setTimeout(async () => {
         if (!active) return;
         setUser(session?.user ? await buildUser(session.user) : null);
