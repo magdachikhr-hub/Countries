@@ -8,5 +8,12 @@
   "login": {
     "email": "email",
     "password": "password"
+  },
+  "country": {
+    "population": "population",
+    "capital": "capital",
+    "official_name": "offical name",
+    "region": "region",
+    "subregion": "subregion"
   }
 }

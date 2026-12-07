@@ -12,4 +12,7 @@ export interface Country {
   subregion: string;
   population: number;
   data: CountryData;
+  name_ka?: string | null;
+  official_name_ka?: string | null;
+  capital_ka?: string | null;
 }

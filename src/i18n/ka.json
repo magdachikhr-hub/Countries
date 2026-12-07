@@ -8,5 +8,13 @@
   "login": {
     "email": "მეილი",
     "password": "პაროლი"
+  },
+
+  "country": {
+    "population": "მოსახლეობა",
+    "capital": "მთავარი ქალაქი",
+    "official_name": "ოფიციალური სახელი",
+    "region": "რეგიონი",
+    "subregion": "ქვე რეგიონი"
   }
 }
