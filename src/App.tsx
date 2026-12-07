@@ -11,12 +11,14 @@ import Register from "./pages/Register";
 import { Route, Routes } from "react-router-dom";
 import AdminRoute from "./components/admin/AdminRoute";
 import useAuth from "./hooks/useAuth";
+import Header from "./components/navigation/Header";
 
 function App() {
   const { user } = useAuth();
 
   return (
     <>
+      <Header></Header>
       <Routes>
         <Route path="/" element={<HomePage></HomePage>}></Route>
         <Route path="/login" element={<Login></Login>}></Route>

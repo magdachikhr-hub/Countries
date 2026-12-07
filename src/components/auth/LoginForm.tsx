@@ -4,9 +4,11 @@ import { loginSchema } from "../../schema/userSchema";
 import { useForm } from "react-hook-form";
 import { LoginService } from "../../services/LoginService";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function LoginForm() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -22,12 +24,12 @@ function LoginForm() {
     <>
       <form
         onSubmit={handleSubmit(onSubmit, (errors) =>
-          console.log("Validation failed:", errors),
+          console.log("Validation failed:", errors)
         )}
       >
         <div className="w-[50%] min-w-10 max-w-200">
           <label htmlFor="email" className="text-sm text-[#666666]">
-            email:
+            {t("login.email")}
           </label>
           <input
             type="text"
@@ -47,7 +49,7 @@ function LoginForm() {
             typeof="password"
             className="text-sm text-[#666666]"
           >
-            password:
+            {t("login.password")}
           </label>
           <input
             type="password"
