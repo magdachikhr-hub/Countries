@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import i18next from "i18next";
 import { useTranslation } from "react-i18next";
+import { useThemeContext } from "../../context/ThemeContext";
 
 const languages = [
   { code: "ka", label: "ka" },
@@ -9,14 +10,20 @@ const languages = [
 
 function Header() {
   const { t } = useTranslation();
+  const { theme, setTheme } = useThemeContext();
+
+  function handleChangeTheme() {
+    setTheme(theme === "light" ? "dark" : "light");
+  }
   return (
     <>
       <nav>
-        <div className="flex w-[50%] justify-between h-20 items-center">
-          <Link to={"/"}>{t("header.home")}</Link>
-          <Link to={"/register"}>{t("header.register")}</Link>
-          <Link to={"/login"}>{t("header.login")}</Link>
-          <Link to={"/login"}>{t("header.connect")}</Link>
+        <div className="dark:bg-black flex w-[50%] justify-between h-20 items-center">
+          <Link to="/">{t("header.home")}</Link>
+          <Link to="/register">{t("header.register")}</Link>
+          <Link to="/login">{t("header.login")}</Link>
+          <Link to="/login">{t("header.connect")}</Link>
+
           {languages.map((lang) => (
             <button
               key={lang.code}
@@ -32,6 +39,8 @@ function Header() {
           ))}
         </div>
       </nav>
+
+      <button onClick={handleChangeTheme}>Change theme: {theme}</button>
     </>
   );
 }
