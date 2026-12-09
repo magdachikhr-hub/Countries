@@ -15,4 +15,6 @@ export interface Country {
   name_ka?: string | null;
   official_name_ka?: string | null;
   capital_ka?: string | null;
+  region_ka: string | null;
+  subregion_ka: string | null;
 }

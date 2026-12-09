@@ -37,7 +37,7 @@ function CountryDetailedInfo({ countryInfo }: { countryInfo: Country }) {
                   </div>
                   <div>
                     <dt>Sub Region:</dt>
-                    <dd>Western Europe</dd>
+                    <dd>{localize(countryInfo, "subregion", lang)}</dd>
                   </div>
                   <div>
                     <dt>{t("country.capital")} :</dt>

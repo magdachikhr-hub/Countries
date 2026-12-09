@@ -1,7 +1,12 @@
 import type { Country } from "../types/country";
 // import type { Language } from "../i18n";
 
-type LocalizedField = "name" | "official_name" | "capital";
+type LocalizedField =
+  | "name"
+  | "official_name"
+  | "capital"
+  | "region"
+  | "subregion";
 
 export function localize(
   country: Country,
